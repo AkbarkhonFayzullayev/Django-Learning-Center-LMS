@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% block title %}{{ student.first_name }} {{ student.last_name }} | Talaba profili{% endblock %}
+{% block content %}
+    <div class="container py-5">
+        <!-- Page Header -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div>
+                <span class="text-primary fw-semibold small text-uppercase">Talabalar / Profil</span>
+                <h2 class="fw-bold mb-1 mt-1">Talaba haqida</h2>
+                <p class="text-secondary mb-0">Talabaning shaxsiy ma'lumotlari va profili</p>
+            </div>
+            <a href="{% url 'core:home' %}" class="btn btn-light border rounded-3">
+                <i class="bi bi-arrow-left me-2"></i>
+                Orqaga
+            </a>
+        </div>
+        <div class="row g-4">
+            <!-- Student Profile -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                    <!-- Profile Header -->
+                    <div class="profile-header p-4 p-md-5 text-white">
+                        <div class="d-flex flex-wrap align-items-center gap-4">
+                            <div class="student-avatar">
+                                {% if student.photo %}
+                                    <img src="{{ student.photo.url }}" alt="{{ student.first_name }}">
+                                {% else %}
+                                    {{ student.first_name|first|upper }}
+                                {% endif %}
+                            </div>
+                            <div>
+                                <span class="badge bg-white text-primary mb-2 px-3 py-2">
+                                    <i class="bi bi-mortarboard-fill me-1"></i>
+                                    STUDENT PROFILE
+                                </span>
+                                <h3 class="fw-bold mb-2">{{ student.first_name }} {{ student.last_name }}</h3>
+                                <span class="badge bg-success-subtle text-success px-3 py-2">
+                                    <i class="bi bi-check-circle-fill me-1"></i>
+                                    Faol talaba
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Student Information -->
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="section-icon me-3">
+                                <i class="bi bi-person-lines-fill"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0">Shaxsiy ma'lumotlar</h5>
+                                <small class="text-secondary">Talaba haqida batafsil ma'lumot</small>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <!-- Full Name -->
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <div class="info-icon">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    <div>
+                                        <small>Ism</small>
+                                        <h6>{{ student.first_name }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Last Name -->
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <div class="info-icon">
+                                        <i class="bi bi-person-vcard"></i>
+                                    </div>
+                                    <div>
+                                        <small>Familiya</small>
+                                        <h6>{{ student.last_name }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Phone -->
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <div class="info-icon">
+                                        <i class="bi bi-telephone"></i>
+                                    </div>
+                                    <div>
+                                        <small>Telefon raqami</small>
+                                        <h6>{{ student.phone_number }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Subject -->
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <div class="info-icon">
+                                        <i class="bi bi-book"></i>
+                                    </div>
+                                    <div>
+                                        <small>Fan</small>
+                                        <h6>{{ student.subject|default:"Biriktirilmagan" }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Teacher -->
+                            <div class="col-12">
+                                <div class="info-box">
+                                    <div class="info-icon">
+                                        <i class="bi bi-person-workspace"></i>
+                                    </div>
+                                    <div>
+                                        <small>O'qituvchi</small>
+                                        <h6>
+                                            {% if student.matching_teacher %}
+                                                {{ student.matching_teacher }}
+                                            {% else %}
+                                                <span class="text-secondary">O'qituvchi biriktirilmagan</span>
+                                            {% endif %}
+                                        </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Actions -->
+                        <div class="border-top mt-4 pt-4">
+                            <h6 class="fw-bold mb-3">Amallar</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="{% url 'student_update' student.id %}"
+                                   class="btn btn-primary rounded-3 px-4">
+                                    <i class="bi bi-pencil-square me-2"></i>
+                                    Tahrirlash
+                                </a>
+                                <a href="{% url 'core:download_student_pdf' student.id %}"
+                                   class="btn btn-outline-primary rounded-3 px-4">
+                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                    PDF yuklab olish
+                                </a>
+                                <a href="{% url 'student_delete' student.id %}"
+                                   class="btn btn-outline-danger rounded-3 px-4">
+                                    <i class="bi bi-trash3 me-2"></i>
+                                    O'chirish
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- QR Code -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="section-icon mx-auto mb-3">
+                            <i class="bi bi-qr-code"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Talaba QR-kodi</h5>
+                        <p class="text-secondary small mb-4">
+                            QR-kodni skaner qilish orqali talabaning profil sahifasiga o'tish mumkin.
+                        </p>
+                        <div class="qr-wrapper mx-auto mb-4">
+                            <img src="{% url 'core:generate_student_qr' student.id %}"
+                                 alt="Talaba QR kodi"
+                                 class="img-fluid">
+                        </div>
+                        <div class="alert alert-light border rounded-3 small text-secondary mb-3">
+                            <i class="bi bi-info-circle me-1"></i>
+                            QR-kod talabaning profil havolasini saqlaydi.
+                        </div>
+                        <a href="{% url 'core:generate_student_qr' student.id %}"
+                           download="student-{{ student.first_name }}-{{ student.last_name }}-qr.png"
+                           class="btn btn-dark rounded-3 w-100">
+                            <i class="bi bi-download me-2"></i>
+                            QR-kodni yuklab olish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+    .profile-header {
+        background: linear-gradient(135deg, #0d6efd, #5146d8);
+    }
+
+    .student-avatar {
+        width: 115px;
+        height: 115px;
+        flex-shrink: 0;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 4px solid rgba(255, 255, 255, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        font-weight: 700;
+        overflow: hidden;
+    }
+
+    .student-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .section-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+        background: #eaf2ff;
+        color: #0d6efd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .info-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 17px;
+        height: 100%;
+        background: #f8f9fc;
+        border: 1px solid #edf0f5;
+        border-radius: 14px;
+        transition: all 0.2s ease;
+    }
+
+    .info-box:hover {
+        border-color: #c9dcff;
+        background: #f3f7ff;
+        transform: translateY(-2px);
+    }
+
+    .info-icon {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: #e8f0ff;
+        color: #0d6efd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+    }
+
+    .info-box small {
+        display: block;
+        color: #7b8493;
+        margin-bottom: 5px;
+    }
+
+    .info-box h6 {
+        font-weight: 600;
+        color: #252d3a;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-wrapper {
+        width: 210px;
+        max-width: 100%;
+        padding: 14px;
+        border: 1px solid #edf0f5;
+        border-radius: 18px;
+        background: #fff;
+    }
+
+    .qr-wrapper img {
+        width: 100%;
+        display: block;
+    }
+
+    @media (max-width: 576px) {
+        .student-avatar {
+            width: 90px;
+            height: 90px;
+            font-size: 38px;
+        }
+    }
+    </style>
+{% endblock %}

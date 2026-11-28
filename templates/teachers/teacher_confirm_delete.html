@@ -1,0 +1,26 @@
+{% extends 'base.html' %} {% block title %}O‘qituvchini o‘chirish{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4 text-center">
+        <h3 class="fw-bold mb-3">O‘qituvchini o‘chirish</h3>
+
+        <p class="text-muted">
+          Haqiqatan ham <strong>{{ object }}</strong> ni o‘chirmoqchimisiz?
+        </p>
+
+        <form method="POST" class="d-flex justify-content-center gap-2 mt-4">
+          {% csrf_token %}
+
+          <button type="submit" class="btn btn-danger">Ha, o‘chirish</button>
+
+          <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+            Bekor qilish
+          </a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

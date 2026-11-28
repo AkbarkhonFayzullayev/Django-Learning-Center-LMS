@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block title %}Talabani. o‘chirish{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 text-center">
+          <div class="text-danger mb-3">
+            <h1>!</h1>
+          </div>
+          <h3 class="fw-bold">Talabani o‘chirmoqchimisiz?</h3>
+          <p class="text-muted mt-3">
+            <strong>{{ object }}</strong> ma’lumotlari butunlay o‘chiriladi. Bu
+            amalni ortga qaytarib bo‘lmaydi.
+          </p>
+          <form method="post" class="d-flex justify-content-center gap-2 mt-4">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Ha, o‘chirish</button>
+            <a href="{% url 'core:home' %}" class="btn btn-outline-secondary">Bekor qilish</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

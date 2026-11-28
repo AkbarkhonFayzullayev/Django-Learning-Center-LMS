@@ -1,0 +1,29 @@
+{% extends "base.html" %} {% block title %} Yangi o'qituvchi qo'shish
+< class="container py-4">
+{% endblock title %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white p-4">
+          <h4 class="mb-0">
+            {% if object %} O'qituvchini tahrirlash {% else %} Yangi o'qituvchi
+              qo'shish {% endif %}
+          </h4>
+        </div>
+        <div class="card-body p-4">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} {{ form.as_p }}
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-primary">
+                {% if object %} Saqlash {% else %} O'qituvchi qo'shish
+                  </button>
+                {% endif %}
+                <a href="{% url 'core:home' %}" class="btn btn-outline-secondary">Bekor qilish</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
