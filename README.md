@@ -2,6 +2,16 @@
 
 A web-based University Management System built with **Python and Django**. This project helps manage students, teachers, and subjects through a simple and modern interface.
 
+## Screenshots
+
+### Main Page
+
+![Main-page](screenshots/main-page.png)
+
+### Student Detail
+
+![Student-detail](screenshots/student-detail.png)
+
 ## Features
 
 - **Student Management** — Add, view, update, and delete student records.
